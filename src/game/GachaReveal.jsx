@@ -1,3 +1,6 @@
+import { color } from "framer-motion";
+
+import { assetUrl } from "../utils/assetUrl";
 
 export default function GachaReveal({
     character,
@@ -5,7 +8,7 @@ export default function GachaReveal({
     onSkip,
     showSkip = false,
     pageBackground = "",
-    bannerBackground = "/bgPullRes.png",
+    bannerBackground = assetUrl("bgRollPurple.png"),
 }) {
     const traits = character.traits || [
         character.element,
@@ -125,7 +128,8 @@ export default function GachaReveal({
                     {/* Name */}
                     <div className="space-y-2 flex items-center flex-col justify-center">
                         <h1
-                            className="font-serif text-5xl font-medium text-white/80 tracking-tight"
+                            style={{ color: colors.text }}
+                            className="font-serif text-5xl font-medium tracking-tight"
                         >
                             {character.name}
                         </h1>

@@ -91,8 +91,8 @@ export default function Mainpage() {
                   setText={setText} 
                   trackOnly={trackOnly}
                   setTrackOnly={setTrackOnly}
-                  onAdd={onAdd}
-                  toast={toast} />
+                  toast={toast}
+                  onSubmit={(e) => { e.preventDefault(); onAdd() }} />
 
       <TodoList   group={group}
                   onDelete={onDelete}

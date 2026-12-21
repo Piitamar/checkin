@@ -1,4 +1,6 @@
 
+import { assetUrl } from "../utils/assetUrl";
+
 export default function GachaSummary({
     results = [],
     onConfirm,
@@ -73,7 +75,7 @@ export default function GachaSummary({
             <div
                 className="absolute inset-0"
                 style={{
-                    backgroundImage: "url('/bgPullRes.png')",
+                    backgroundImage: `url('${assetUrl("bgPullRes.png")}')`,
                     backgroundSize: "cover",
                     backgroundPosition: "center",
                 }}

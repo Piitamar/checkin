@@ -1,24 +1,25 @@
 import OverlayEffect from "./SnowVfx";
 import { Link } from "react-router-dom";
+import { assetUrl } from "../utils/assetUrl";
 
 export default function Game() {
-    const backgroundImage = ["./bg.png", "./bg2.png", "./bg3.png"];
+    const backgroundImage = ["bg.png", "bg2.png", "bg3.png"];
     const imageIndex = 1;
     const characters = [
-        { name: "Cecilia", image: "./cecilia.png" },
-        { name: "Andrian", image: "./andrian.png" },
-        { name: "Aiden", image: "./Aiden.png" },
+        { name: "Cecilia", image: "cecilia.png" },
+        { name: "Andrian", image: "andrian.png" },
+        { name: "Aiden", image: "a8e12c55-fbb8-40ad-8615-b26fd55d9193.png" },
     ];
     const characterImage = characters[0].image;
 
     return (
         <section className="relative overflow-hidden p-5 mx-[-32px] my-[-52px] bg-white w-screen h-[100vh]">
             <img
-                src={backgroundImage[imageIndex]}
+                src={assetUrl(backgroundImage[imageIndex])}
                 className="absolute inset-0 w-screen h-screen object-cover"
             />
 
-            <OverlayEffect src="./snow.webm" className="mix-blend-screen" />
+            <OverlayEffect src={assetUrl("snow.webm")} className="mix-blend-screen" />
 
             {/* TOP BAR */}
             <div className="top-bar relative z-20 w-full h-20 flex justify-between items-center px-5">

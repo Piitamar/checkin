@@ -1,6 +1,6 @@
-export default function TodoInput({ text, trackOnly, setTrackOnly, setText, onAdd, toast }) {
+export default function TodoInput({ text, trackOnly, setTrackOnly, setText, toast, onSubmit }) {
   return (
-    <form className="m-20 mb-10 flex h-40 min-h-40 min-w-140 max-w-200 flex-col justify-between rounded-2xl border-[1px] border-white/70 bg-pastel p-10 pb-5 shadow-[5px_10px_20px_#d0b1b850] backdrop-blur-2xl">
+    <form className="m-20 mb-10 flex h-40 min-h-40 min-w-140 max-w-200 flex-col justify-between rounded-2xl border-[1px] border-white/70 bg-pastel p-10 pb-5 shadow-[5px_10px_20px_#d0b1b850] backdrop-blur-2xl" onSubmit={onSubmit}>
       <input
         placeholder="Hôm nay bạn muốn làm gì?"
         value={text}
@@ -27,8 +27,7 @@ export default function TodoInput({ text, trackOnly, setTrackOnly, setText, onAd
           </div>
 
           <button
-            type="button"
-            onClick={onAdd}
+            type="submit"
             className="w-20 rounded-2xl border-white/70 bg-lightwhite/80 text-xl text-[#d67382] drop-shadow-sm transition-all duration-200 ease-in-out hover:scale-105 active:scale-115 active:text-white"
           >
             Add

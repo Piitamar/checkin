@@ -9,14 +9,15 @@ import { pullMany } from "./GachaLogic";
 
 import GachaReveal from "./GachaReveal";
 import GachaSummary from "./GachaSummary";
+import { assetUrl } from "../utils/assetUrl";
 
 const characters = [
     {
         id: "cecilia",
         name: "Cecilia",
         title: "The Wandering Astrologist",
-        image: "/cecilia2.png",
-        imageRoll: "/cecilia.png",
+        image: assetUrl("cecilia2.png"),
+        imageRoll: assetUrl("cecilia.png"),
         rarity: 5,
         traits: ["Astral", "Astrologist"],
         quote: "Every star has a story. Some are simply waiting to be discovered.",
@@ -26,8 +27,8 @@ const characters = [
         id: "adrian",
         name: "Adrian",
         title: "The Master Architect",
-        image: "/andrian2.png",
-        imageRoll: "/andrian.png",
+        image: assetUrl("andrian2.png"),
+        imageRoll: assetUrl("andrian.png"),
         rarity: 4,
         traits: ["Geo", "Architect"],
         quote: "Structures are merely a language. What I build is a place for people to live, to dream.",
@@ -207,7 +208,7 @@ export default function Gacha() {
 
             {showSummon && (
                 <AstralSummonAnimation
-                    backgroundImage="/book.png"
+                    backgroundImage={assetUrl("book.png")}
                     rarity={summonRarity}
                     onComplete={handleAnimationComplete}
                 />
@@ -257,7 +258,7 @@ export default function Gacha() {
             {/* ================================= */}
 
             <img
-                src="/bg2.png"
+                src={assetUrl("bg2.png")}
                 alt=""
                 className="absolute inset-0 w-full h-full object-cover"
             />
@@ -267,7 +268,7 @@ export default function Gacha() {
             <div className="absolute inset-0 bg-gradient-to-t from-[#080e18]/80 via-transparent to-[#080e18]/30" />
 
             <OverlayEffect
-                src="/dust.mp4"
+                src={assetUrl("dust.mp4")}
                 videoSpeed={0.5}
                 className="opacity-20"
             />
